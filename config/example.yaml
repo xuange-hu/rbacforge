@@ -1,0 +1,7 @@
+# 观测窗口（建议 ≥ 30 天）
+window_days: 30
+verbs:
+  - get
+  - list
+  - delete
+  - exec
