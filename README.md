@@ -30,7 +30,22 @@ cd rbacforge
 python -m rbacforge demo --dir demo-out --format json --emit-role role.json
 ```
 
-真实输出要点：8 个授权对中 7 个从未观测到 → reduction 88%；生成最小 Role YAML
+真实输出（本机实跑）：
+
+```text
+rbacforge report
+  accesses parsed : 4
+  granted pairs   : 16
+  over-granted    : 14 (reduction 88%)
+  missing grants  : 2
+  [high    ] RF001 14 granted verb/resource pairs never observed in logs
+             evidence: get:configmaps, create:deployments, delete:deployments, get:deployments, list:deployments
+  [critical] RF002 2 observed actions not covered by grants (or logs show denials)
+             evidence: patch:configmaps, delete:deployments
+  note: log window is finite: an unused grant may be needed for rare operations
+```
+
+16 个授权对里 14 个在日志中从未出现，2 个观测到的动作反而没被授权——两个错误方向同时出现，才是「Role 越用越宽」的真实形状。
 
 不传 `--format` 默认 text；传 `--format json` 得到结构化结果，两种格式**共用同一 Report**，结论一致。
 `--fail-on` 可设门禁（默认 none，不拦截）；有发现时按严重级返回 exit 1。
